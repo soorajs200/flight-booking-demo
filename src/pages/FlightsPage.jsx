@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { flights } from '../data';
 import { Plane, IndianRupee } from 'lucide-react';
 
@@ -56,7 +56,18 @@ const FlightCard = ({ flight }) => {
 };
 
 const FlightsPage = () => {
-  const [filteredFlights, setFilteredFlights] = useState(flights);
+  const [searchParams] = useSearchParams();
+  const from = searchParams.get('from');
+  const to = searchParams.get('to');
+
+  let filteredFlights = flights.filter(
+    flight => flight.from.toLowerCase() === (from || '').toLowerCase() &&
+              flight.to.toLowerCase() === (to || '').toLowerCase()
+  );
+
+  if (filteredFlights.length === 0) {
+    filteredFlights = flights;
+  }
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -89,7 +100,7 @@ const FlightsPage = () => {
         </aside>
         
         <main className="md:col-span-3">
-          <h2 className="text-2xl font-bold mb-4 text-gray-800">Available Flights (New Delhi to Mumbai)</h2>
+          <h2 className="text-2xl font-bold mb-4 text-gray-800">Available Flights ({from} to {to})</h2>
           <div>
             {filteredFlights.map(flight => (
               <FlightCard key={flight.id} flight={flight} />

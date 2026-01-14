@@ -4,6 +4,7 @@ import Header from './components/Header';
 import HomePage from './pages/HomePage';
 import FlightsPage from './pages/FlightsPage';
 import DetailsPage from './pages/DetailsPage';
+import ErrorBoundary from './components/ErrorBoundary';
 
 function App() {
   return (
@@ -12,7 +13,14 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/flights" element={<FlightsPage />} />
+          <Route 
+            path="/flights" 
+            element={
+              <ErrorBoundary>
+                <FlightsPage />
+              </ErrorBoundary>
+            } 
+          />
           <Route path="/details" element={<DetailsPage />} />
         </Routes>
       </main>
